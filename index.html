@@ -3,8 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- BROWSER TAB TITLE: Change this to whatever you want shown on the browser tab -->
   <title>Date Night Quest ✨</title>
+
   <style>
+    /* =========================================================================
+       🎨 COLORS & THEME
+       Change these hex codes to customize the background and button colors.
+       ========================================================================= */
     :root {
       --bg-1: #0f0c29;
       --bg-2: #302b63;
@@ -18,6 +24,7 @@
       --muted: #c7c5d8;
     }
 
+    /* Reset default browser spacing */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -25,6 +32,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    /* Page background & centering */
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
@@ -37,6 +45,7 @@
       overflow-x: hidden;
     }
 
+    /* Main phone-sized container */
     .app {
       width: 100%;
       max-width: 460px;
@@ -44,6 +53,7 @@
       z-index: 2;
     }
 
+    /* Top progress bar ("Stage 1 of 2", "Stage 2 of 2") */
     .progress-wrap {
       margin-bottom: 20px;
       opacity: 0;
@@ -76,6 +86,7 @@
       transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* Frosted-glass card container for each screen */
     .screen {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -98,6 +109,7 @@
       }
     }
 
+    /* Small pill tag at the top of each card */
     .badge {
       display: inline-block;
       background: rgba(255, 107, 139, 0.18);
@@ -126,12 +138,14 @@
       margin-bottom: 24px;
     }
 
+    /* List of clickable option cards */
     .choices {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
+    /* Main category buttons (Stage 1) */
     .choice-btn {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--card-border);
@@ -141,7 +155,7 @@
       text-align: left;
       cursor: pointer;
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 14px;
       transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
     }
@@ -170,8 +184,7 @@
 
     .choice-text strong {
       display: block;
-      font-size: 1.02rem;
-      margin-bottom: 4px;
+      font-size: 1.05rem;
     }
 
     .choice-text span {
@@ -179,8 +192,10 @@
       font-size: 0.84rem;
       color: var(--muted);
       line-height: 1.4;
+      margin-top: 4px;
     }
 
+    /* Sub-category cards (Stage 2, with optional Recipe button) */
     .option-card {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--card-border);
@@ -241,6 +256,7 @@
       opacity: 0.95;
     }
 
+    /* Big gradient action button (Start & Copy Pass) */
     .primary-btn {
       width: 100%;
       border: none;
@@ -275,6 +291,7 @@
       color: #fff;
     }
 
+    /* Final Date Pass ticket styling */
     .ticket {
       background: rgba(15, 12, 41, 0.65);
       border: 1.5px dashed rgba(255, 154, 118, 0.55);
@@ -319,6 +336,7 @@
       color: #ffd6e0;
     }
 
+    /* WhatsApp & SMS share buttons */
     .share-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -343,6 +361,7 @@
       background: rgba(255, 255, 255, 0.18);
     }
 
+    /* Popup modal for Cooking/Baking recipes */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -408,6 +427,7 @@
       margin-top: 18px;
     }
 
+    /* Full-screen confetti overlay */
     canvas#confetti {
       position: fixed;
       inset: 0;
@@ -417,9 +437,12 @@
   </style>
 </head>
 <body>
+  <!-- Confetti layer -->
   <canvas id="confetti"></canvas>
 
+  <!-- Main app wrapper -->
   <main class="app">
+    <!-- Progress bar (hidden on intro and final pass) -->
     <div class="progress-wrap" id="progressWrap">
       <div class="progress-meta">
         <span id="stepLabel">Stage 1 of 2</span>
@@ -430,22 +453,29 @@
       </div>
     </div>
 
+    <!-- Dynamic screen content gets injected here by JavaScript -->
     <div id="stage"></div>
   </main>
 
+  <!-- Recipe popup modal (hidden until "Recipe" is clicked) -->
   <div class="modal-backdrop" id="recipeModal" onclick="closeRecipeOnBackdrop(event)">
     <div class="modal-card" id="recipeModalCard"></div>
   </div>
 
   <script>
+    /* =========================================================================
+       ✏️ 1. GAME CONTENT (EDIT ALL TEXT, CATEGORIES, SUB-CATEGORIES & RECIPES HERE)
+       ========================================================================= */
     const GAME_DATA = {
+      // Welcome screen text
       intro: {
         badge: "Player 1 Ready",
         title: "Date Night Quest ✨",
-        subtitle: "Pick a numbered main category, click a sub-category underneath it (preview recipes on Cooking/Baking), and get your Date Pass.",
+        subtitle: "Pick a main category, choose what we're doing (check the recipes if we're cooking!), and unlock your Date Pass.",
         buttonText: "Start the Quest ->"
       },
 
+      // Main categories (Stage 1) and their sub-categories (Stage 2)
       categories: [
         {
           id: "drawing-painting",
@@ -461,6 +491,7 @@
           id: "cooking-baking",
           icon: "🍳",
           title: "2. Cooking/Baking",
+          // Note: Adding a "recipe: { ... }" block automatically shows the "📖 Recipe" button
           options: [
             {
               icon: "🍮",
@@ -594,6 +625,7 @@
         }
       ],
 
+      // Final Date Pass text (shown right after picking a sub-category)
       finalPass: {
         badge: "Quest Complete",
         title: "Your Official Date Pass 🎟️",
@@ -601,12 +633,17 @@
       }
     };
 
+    /* =========================================================================
+       ⚙️ 2. GAME STATE (Tracks which screen she is on and what she picked)
+       Step 0 = Intro | Step 1 = Main Categories | Step 2 = Sub-Categories | Step 3 = Final Date Pass
+       ========================================================================= */
     const state = {
       step: 0,
       category: null,
       activity: null
     };
 
+    // Grab HTML elements we will update dynamically
     const stageEl = document.getElementById("stage");
     const progressWrap = document.getElementById("progressWrap");
     const stepLabel = document.getElementById("stepLabel");
@@ -615,6 +652,9 @@
     const recipeModal = document.getElementById("recipeModal");
     const recipeModalCard = document.getElementById("recipeModalCard");
 
+    /* =========================================================================
+       📊 3. PROGRESS BAR LOGIC (Shows "Stage 1 of 2" and "Stage 2 of 2")
+       ========================================================================= */
     function updateProgress() {
       if (state.step === 0 || state.step === 3) {
         progressWrap.classList.remove("visible");
@@ -627,9 +667,13 @@
       progressFill.style.width = `${pct}%`;
     }
 
+    /* =========================================================================
+       🖥️ 4. SCREEN RENDERER (Draws the active screen based on state.step)
+       ========================================================================= */
     function render() {
       updateProgress();
 
+      // SCREEN 0: Welcome / Intro
       if (state.step === 0) {
         stageEl.innerHTML = `
           <div class="screen">
@@ -642,28 +686,29 @@
         return;
       }
 
+      // SCREEN 1: Main Categories (Clean cards with ONLY the icon and numbered title)
       if (state.step === 1) {
         const cards = GAME_DATA.categories.map((cat, idx) => `
           <button class="choice-btn" onclick="pickCategory(${idx})">
             <div class="choice-icon">${cat.icon}</div>
             <div class="choice-text">
               <strong>${cat.title}</strong>
-              <span>${cat.options.map(opt => opt.title).join(" · ")}</span>
             </div>
           </button>
         `).join("");
 
         stageEl.innerHTML = `
           <div class="screen">
-            <div class="badge">Level 1 • Main Categories</div>
+            <div class="badge">Stage 1 • Main Categories</div>
             <h1>Pick a main category</h1>
-            <p class="subtitle">Tap a category to open its clickable sub-categories.</p>
+            <p class="subtitle">Tap a category to see the options inside.</p>
             <div class="choices">${cards}</div>
           </div>
         `;
         return;
       }
 
+      // SCREEN 2: Sub-Categories (Shows options for the selected category + Recipe button if available)
       if (state.step === 2) {
         const cards = state.category.options.map((opt, idx) => {
           const hasRecipe = Boolean(opt.recipe);
@@ -686,9 +731,9 @@
 
         stageEl.innerHTML = `
           <div class="screen">
-            <div class="badge">Level 2 • ${state.category.title}</div>
-            <h1>Choose a sub-category</h1>
-            <p class="subtitle">Tap a dish or activity to choose it${state.category.options.some(o => o.recipe) ? ", or open a recipe first" : ""}.</p>
+            <div class="badge">Stage 2 • ${state.category.title}</div>
+            <h1>Choose an option</h1>
+            <p class="subtitle">Tap a sub-category to lock it in${state.category.options.some(o => o.recipe) ? ", or preview a recipe first" : ""}.</p>
             <div class="choices">${cards}</div>
             <button class="back-btn" onclick="goStep(1)">← Back to main categories</button>
           </div>
@@ -696,12 +741,13 @@
         return;
       }
 
+      // SCREEN 3: Final Date Pass (Triggered immediately after choosing a sub-category)
       if (state.step === 3) {
         launchConfetti();
         const summaryText = encodeURIComponent(
           `🎟️ My Date Night Quest Pass!\n` +
           `• Main Category: ${state.category.icon} ${state.category.title}\n` +
-          `• Sub-Category: ${state.activity.icon} ${state.activity.title}`
+          `• Activity: ${state.activity.icon} ${state.activity.title}`
         );
 
         stageEl.innerHTML = `
@@ -714,7 +760,7 @@
                 <div class="ticket-value">${state.category.icon} ${state.category.title}</div>
               </div>
               <div class="ticket-row">
-                <div class="ticket-label">Sub-Category</div>
+                <div class="ticket-label">Chosen Activity</div>
                 <div class="ticket-value">${state.activity.icon} ${state.activity.title}</div>
               </div>
               <div class="secret-box">${GAME_DATA.finalPass.secretNote}</div>
@@ -731,6 +777,9 @@
       }
     }
 
+    /* =========================================================================
+       📖 5. RECIPE POPUP FUNCTIONS (Opens/closes the recipe card on Cooking/Baking)
+       ========================================================================= */
     function openRecipe(idx) {
       const opt = state.category.options[idx];
       if (!opt || !opt.recipe) return;
@@ -763,30 +812,37 @@
       recipeModal.classList.remove("open");
     }
 
+    // Closes the recipe modal if she taps the dark background outside the card
     function closeRecipeOnBackdrop(event) {
       if (event.target === recipeModal) closeRecipe();
     }
 
+    /* =========================================================================
+       🧭 6. NAVIGATION & CLICK HANDLERS
+       ========================================================================= */
     function goStep(step) {
       state.step = step;
       render();
     }
 
+    // Saves chosen main category and moves to sub-categories (Step 2)
     function pickCategory(idx) {
       state.category = GAME_DATA.categories[idx];
       goStep(2);
     }
 
+    // Saves chosen sub-category and jumps directly to the final Date Pass (Step 3)
     function pickActivity(idx) {
       state.activity = state.category.options[idx];
       goStep(3);
     }
 
+    // Copies the final summary text to clipboard
     function copyPass() {
       const text =
         `🎟️ My Date Night Quest Pass!\n` +
         `• Main Category: ${state.category.icon} ${state.category.title}\n` +
-        `• Sub-Category: ${state.activity.icon} ${state.activity.title}`;
+        `• Activity: ${state.activity.icon} ${state.activity.title}`;
 
       navigator.clipboard.writeText(text).then(() => {
         const btn = document.getElementById("copyBtn");
@@ -797,6 +853,9 @@
       });
     }
 
+    /* =========================================================================
+       🎉 7. CONFETTI ANIMATION (Plays on the final Date Pass screen)
+       ========================================================================= */
     function launchConfetti() {
       const canvas = document.getElementById("confetti");
       const ctx = canvas.getContext("2d");
@@ -835,8 +894,8 @@
       draw();
     }
 
+    // Start the app on load
     render();
   </script>
 </body>
 </html>
-
