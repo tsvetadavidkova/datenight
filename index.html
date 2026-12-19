@@ -467,7 +467,6 @@
        ✏️ 1. GAME CONTENT (EDIT ALL TEXT, CATEGORIES, SUB-CATEGORIES & RECIPES HERE)
        ========================================================================= */
     const GAME_DATA = {
-      // Welcome screen text
       intro: {
         badge: "Player 1 Ready",
         title: "Date Night Quest ✨",
@@ -475,7 +474,6 @@
         buttonText: "Start"
       },
 
-      // Main categories (Stage 1) and their sub-categories (Stage 2)
       categories: [
         {
           id: "drawing-painting",
@@ -491,138 +489,137 @@
           id: "cooking-baking",
           icon: "🍳",
           title: "2. Cooking/Baking",
-          // Note: Adding a "recipe: { ... }" block automatically shows the "📖 Recipe" button
           options: [
             {
-    icon: "🍪",
-    title: "Ginger Cookies",
-    desc: "Tsveta's favorite ginger cookie recipe!",
-    recipe: {
-      time: "25 min + 1 hr chill",
-      servings: "1 baking tray",
-      ingredients: [
-        "250 g all-purpose flour",
-        "125 g butter",
-        "1 egg",
-        "150 g sugar",
-        "1 tbsp ground cinnamon",
-        "1 tsp ground ginger",
-        "1/4 tsp ground cloves",
-        "1/4 tsp ground cardamom",
-        "1/4 packet baking powder (optional)"
-      ],
-      cuttlery: [
-        "Mixing bowl",
-        "Plastic wrap",
-        "Rolling pin",
-        "Cookie cutters",
-        "Baking sheet and parchment paper",
-        "Measuring spoons / kitchen scale"
-      ],
-      steps: [
-        "Mix the flour, butter, egg, and all remaining ingredients together into a smooth dough.",
-        "Wrap the dough in plastic wrap and chill in the refrigerator for 1 hour.",
-        "Roll the dough out thinly and cut out shapes using cookie cutters.",
-        "Place the cookies on a baking sheet lined with parchment paper and bake in a preheated oven at 190°C for 10 minutes."
-      ]
-    }
-  },
-  {
-    icon: "🍫",
-    title: "Mousse au chocolat",
-    desc: "Bruna's favorite dessert!",
-    recipe: {
-      time: "20 min + 2 hr chill",
-      servings: "4 servings",
-      ingredients: [
-        "3 medium eggs",
-        "200 ml heavy cream",
-        "50 g butter",
-        "200 g dark chocolate (over 70% cocoa)",
-        "40 g sugar",
-        "2 tbsp hot water",
-        "Chocolate sprinkles (optional, for garnish)"
-      ],
-      cuttlery: [
-        "Heatproof bowl and saucepan (for water bath)",
-        "Mixing bowls (for egg whites, cream, and yolks)",
-        "Hand mixer or whisk",
-        "Spatula / rubber scraper (for folding)",
-        "Dessert glasses or bowls (for chilling)"
-      ],
-      steps: [
-        "Separate the eggs, then whip the egg whites and the heavy cream until stiff in separate bowls.",
-        "Gently melt the butter and chocolate over a warm water bath, then let cool to hand warmth.",
-        "In a large bowl, beat the egg yolks with 2 tbsp hot water, then stir in the sugar until pale and creamy.",
-        "Fold in the melted chocolate, then immediately fold in the whipped egg whites and whipped cream by hand (do not use an electric mixer).",
-        "Chill in the fridge for at least 2 hours, let sit for 10–15 minutes before serving so it isn't too cold, and garnish with chocolate sprinkles if desired."
-      ]
-    }
-  },
-  {
-    icon: "🧇",
-    title: "Waffles",
-    desc: "Best waffles ever - with pumpkin-coded waffle maker 😜",
-    recipe: {
-      time: "20 min",
-      servings: "10 waffles",
-      ingredients: [
-        "125 g softened butter",
-        "100 g sugar",
-        "1 packet vanilla sugar",
-        "3 eggs",
-        "250 g all-purpose flour",
-        "1 tsp baking powder",
-        "1 pinch of salt",
-        "200 ml milk"
-      ],
-      cuttlery: [
-        "Waffle iron",
-        "Mixing bowls",
-        "Hand mixer or whisk",
-        "Tablespoon (for scooping batter)",
-        "Measuring spoons / kitchen scale"
-      ],
-      steps: [
-        "Cream the softened butter together with the sugar and vanilla sugar.",
-        "Beat in the eggs one at a time.",
-        "Mix the flour, baking powder, and salt together, then stir into the batter.",
-        "Slowly stir in the milk until smooth.",
-        "Preheat the waffle iron and 1 tablespoon of batter per waffle.",
-        "Bake each waffle until the light blinks, then serve with fresh fruit or whipped cream."
-      ]
-    }
-  },
-  {
-    icon: "🍮",
-    title: "Souffle",
-    desc: "Are you ready for this challenge?? It has to be RUNNY!",
-    recipe: {
-      time: "30 min",
-      servings: "for four",
-      ingredients: [
-        "100 g couverture or dark chocolate",
-        "100 g sweet cream butter + extra for greasing",
-        "50 g all-purpose flour",
-        "0.5 tsp ground cinnamon",
-        "100 g sugar + extra for coating",
-        "3 eggs"
-      ],
-      cuttlery: [
-        "4 soufflé ramekins",
-        "Heatproof bowl and saucepan (for water bath)",
-        "Chef's knife and cutting board",
-        "Whisk or spoon",
-        "Measuring spoons / kitchen scale"
-      ],
-      steps: [
-        "Preheat the oven to 170°C (top and bottom heat, no fan).",
-        "Butter 4 soufflé ramekins and coat the insides with sugar.",
-        "Roughly chop the chocolate and melt it with the butter in a water bath.",
-        "Add the flour, cinnamon, sugar, and eggs, remove from the heat, and stir until the sugar has dissolved.",
-        "Divide the chocolate batter among the prepared ramekins and bake on the middle rack for about 15–20 minutes.",
-        "Serve hot so the centers stay soft and liquid."
-      ]
+              icon: "🍪",
+              title: "Ginger Cookies",
+              desc: "Tsveta's favorite ginger cookie recipe!",
+              recipe: {
+                time: "25 min + 1 hr chill",
+                servings: "1 baking tray",
+                ingredients: [
+                  "250 g all-purpose flour",
+                  "125 g butter",
+                  "1 egg",
+                  "150 g sugar",
+                  "1 tbsp ground cinnamon",
+                  "1 tsp ground ginger",
+                  "1/4 tsp ground cloves",
+                  "1/4 tsp ground cardamom",
+                  "1/4 packet baking powder (optional)"
+                ],
+                cutlery: [
+                  "Mixing bowl",
+                  "Plastic wrap",
+                  "Rolling pin",
+                  "Cookie cutters",
+                  "Baking sheet and parchment paper",
+                  "Measuring spoons / kitchen scale"
+                ],
+                steps: [
+                  "Mix the flour, butter, egg, and all remaining ingredients together into a smooth dough.",
+                  "Wrap the dough in plastic wrap and chill in the refrigerator for 1 hour.",
+                  "Roll the dough out thinly and cut out shapes using cookie cutters.",
+                  "Place the cookies on a baking sheet lined with parchment paper and bake in a preheated oven at 190°C for 10 minutes."
+                ]
+              }
+            },
+            {
+              icon: "🍫",
+              title: "Mousse au chocolat",
+              desc: "Bruna's favorite dessert!",
+              recipe: {
+                time: "20 min + 2 hr chill",
+                servings: "4 servings",
+                ingredients: [
+                  "3 medium eggs",
+                  "200 ml heavy cream",
+                  "50 g butter",
+                  "200 g dark chocolate (over 70% cocoa)",
+                  "40 g sugar",
+                  "2 tbsp hot water",
+                  "Chocolate sprinkles (optional, for garnish)"
+                ],
+                cutlery: [
+                  "Heatproof bowl and saucepan (for water bath)",
+                  "Mixing bowls (for egg whites, cream, and yolks)",
+                  "Hand mixer or whisk",
+                  "Spatula / rubber scraper (for folding)",
+                  "Dessert glasses or bowls (for chilling)"
+                ],
+                steps: [
+                  "Separate the eggs, then whip the egg whites and the heavy cream until stiff in separate bowls.",
+                  "Gently melt the butter and chocolate over a warm water bath, then let cool to hand warmth.",
+                  "In a large bowl, beat the egg yolks with 2 tbsp hot water, then stir in the sugar until pale and creamy.",
+                  "Fold in the melted chocolate, then immediately fold in the whipped egg whites and whipped cream by hand (do not use an electric mixer).",
+                  "Chill in the fridge for at least 2 hours, let sit for 10–15 minutes before serving so it isn't too cold, and garnish with chocolate sprinkles if desired."
+                ]
+              }
+            },
+            {
+              icon: "🧇",
+              title: "Waffles",
+              desc: "Best waffles ever - with pumpkin-coded waffle maker 😜",
+              recipe: {
+                time: "20 min",
+                servings: "10 waffles",
+                ingredients: [
+                  "125 g softened butter",
+                  "100 g sugar",
+                  "1 packet vanilla sugar",
+                  "3 eggs",
+                  "250 g all-purpose flour",
+                  "1 tsp baking powder",
+                  "1 pinch of salt",
+                  "200 ml milk"
+                ],
+                cutlery: [
+                  "Waffle iron",
+                  "Mixing bowls",
+                  "Hand mixer or whisk",
+                  "Tablespoon (for scooping batter)",
+                  "Measuring spoons / kitchen scale"
+                ],
+                steps: [
+                  "Cream the softened butter together with the sugar and vanilla sugar.",
+                  "Beat in the eggs one at a time.",
+                  "Mix the flour, baking powder, and salt together, then stir into the batter.",
+                  "Slowly stir in the milk until smooth.",
+                  "Preheat the waffle iron and pour 1 tablespoon of batter per waffle.",
+                  "Bake each waffle until the light blinks, then serve with fresh fruit or whipped cream."
+                ]
+              }
+            },
+            {
+              icon: "🍮",
+              title: "Souffle",
+              desc: "Are you ready for this challenge?? It has to be RUNNY!",
+              recipe: {
+                time: "30 min",
+                servings: "for four",
+                ingredients: [
+                  "100 g couverture or dark chocolate",
+                  "100 g sweet cream butter + extra for greasing",
+                  "50 g all-purpose flour",
+                  "0.5 tsp ground cinnamon",
+                  "100 g sugar + extra for coating",
+                  "3 eggs"
+                ],
+                cutlery: [
+                  "4 soufflé ramekins",
+                  "Heatproof bowl and saucepan (for water bath)",
+                  "Chef's knife and cutting board",
+                  "Whisk or spoon",
+                  "Measuring spoons / kitchen scale"
+                ],
+                steps: [
+                  "Preheat the oven to 170°C (top and bottom heat, no fan).",
+                  "Butter 4 soufflé ramekins and coat the insides with sugar.",
+                  "Roughly chop the chocolate and melt it with the butter in a water bath.",
+                  "Add the flour, cinnamon, sugar, and eggs, remove from the heat, and stir until the sugar has dissolved.",
+                  "Divide the chocolate batter among the prepared ramekins and bake on the middle rack for about 15–20 minutes.",
+                  "Serve hot so the centers stay soft and liquid."
+                ]
               }
             }
           ]
@@ -636,7 +633,7 @@
             { icon: "🛍️", title: "Going to the shop to buy something cool", desc: "Browse together and grab a fun find. Maybe try something new?" },
             { icon: "💘", title: "Just take a walk and hold hands", desc: "Low-pressure stroll with zero agenda." },
             { icon: "☕", title: "Coffee shop", desc: "Cozy drinks, pastries, and long talks." },
-             { icon: "🎨", title: "Art Gallery", desc: "Haus der Kunst" }
+            { icon: "🎨", title: "Art Gallery", desc: "Haus der Kunst" }
           ]
         },
         {
@@ -648,6 +645,7 @@
               icon: "🍿",
               title: "Movie + Popcorn",
               desc: "Pick a movie!",
+              subPrompt: "Pick your movie",
               subOptions: [
                 { icon: "🎬", title: "The Hunger Games", desc: "The Ballad of Songbirds & Snakes" },
                 { icon: "💘", title: "Love Actually", desc: "Cheesiest Christmas movie of all time." },
@@ -655,14 +653,16 @@
                 { icon: "🃏", title: "Wild Card", desc: "Choose any movie you would like to watch and tell me!" }
               ]
             },
-            { icon: "🍫", 
-              title: "Hot chocolate + Comfort series", 
+            {
+              icon: "🍫",
+              title: "Hot chocolate + Comfort series",
               desc: "Add some marshmallows? What is your comfort series?",
-             subOptions: [
+              subPrompt: "Pick your comfort series",
+              subOptions: [
                 { icon: "🏰", title: "Once Upon A Time", desc: "Season 7" },
-                { icon: "☠️ ", title: "Cold Case", desc: "Your favorite episode?" },
-                { icon: "💥", title: "Big Bang Theory", desc: "Bazzinga!" },
-                { icon: "🏙", title: "Friends", desc: "That's my comfort series!" }
+                { icon: "☠️", title: "Cold Case", desc: "Your favorite episode?" },
+                { icon: "💥", title: "Big Bang Theory", desc: "Bazinga!" },
+                { icon: "🏙️", title: "Friends", desc: "That's my comfort series!" }
               ]
             },
             { icon: "🧖‍♀️", title: "Face masks + Lay in bed", desc: "Let's look like ghosts together!" },
@@ -671,124 +671,125 @@
           ]
         },
         {
-  id: "cocktails",
-  icon: "🍸",
-  title: "5. Cocktails",
-  options: [
-    {
-      icon: "🍸",
-      title: "Amaretto Sour",
-  desc: "Vegan because why would I use raw eggs?",
-  recipe: {
-    time: "5 min",
-    servings: "1 serving",
-    ingredients: [
-      "1 1/2 oz amaretto",
-      "1 oz lemon juice",
-      "1 tsp rich simple syrup (2:1 sugar to water)",
-      "1 oz aquafaba (strained liquid from a can of chickpeas)",
-      "Brandied cherry (for garnish)",
-      "Lemon twist (for garnish)"
-    ],
-    cuttlery: [
-      "Cocktail shaker",
-      "Strainer",
-      "Jigger or shot measure",
-      "Old fashioned glass"
-    ],
-    steps: [
-      "Add the amaretto, lemon juice, simple syrup, and aquafaba to a shaker, then dry shake (without ice) for 10 seconds.",
-      "Open the shaker, fill with ice, and shake vigorously for 30 seconds.",
-      "Strain into an old fashioned glass over fresh ice and garnish with a brandied cherry and a lemon twist."
-        ]
-      }
-    },
-    {
-      icon: "🍋",
-      title: "Caipirinha",
-      desc: "And play samba",
-      recipe: {
-        time: "5 min",
-        servings: "2 servings",
-        ingredients: [
-          "5 whole limes (juice 3 for ~1/3 cup juice; cut 2 into 8 pieces each)",
-          "3 tbsp sugar",
-          "3/4 cup cachaça",
-          "Ice to taste"
-        ],
-        cuttlery: [
-          "Cocktail muddler",
-          "Citrus juicer / reamer",
-          "Mixing glass or cup",
-          "Stirring spoon",
-          "2 serving glasses"
-        ],
-        steps: [
-          "Juice 3 limes to get about 1/3 cup of juice and set aside; cut the remaining 2 limes into 8 pieces each.",
-          "Add the lime pieces and 3 tbsp sugar to a cup and muddle until juiced and combined.",
-          "Add the reserved lime juice and 3/4 cup cachaça, then stir gently for about 2 minutes until the sugar dissolves.",
-          "Fill 2 glasses with ice and pour the caipirinha over top."
-        ]
-      }
-    },
-    {
-      icon: "🌅",
-      title: "Sex on the Beach",
-      desc: "Fruity peach schnapps, vodka, and tropical juices.",
-      recipe: {
-        time: "5 min",
-        servings: "1 serving",
-        ingredients: [
-          "Ice cubes",
-          "1 oz peach schnapps liqueur",
-          "1 oz orange juice",
-          "1 oz pineapple juice",
-          "1 oz vodka",
-          "2 oz cranberry juice",
-          "Orange slice and maraschino cherry (for garnish)"
-        ],
-        cuttlery: [
-          "Collins or highball glass",
-          "Jigger or shot measure",
-          "Bar spoon / stirrer"
-        ],
-        steps: [
-          "Fill a Collins glass with ice.",
-          "Pour in the peach schnapps, orange juice, pineapple juice, and vodka, then stir to combine.",
-          "Top with cranberry juice and garnish with an orange wedge and maraschino cherry."
-        ]
-      }
-    },
-    {
-      icon: "🫗",
-      title: "Munich Mule",
-      desc: "Crisp gin, lime, and spicy ginger beer twist.",
-      recipe: {
-        time: "5 min",
-        servings: "1 serving",
-        ingredients: [
-          "50 ml (1.7 oz) gin",
-          "20 ml (0.7 oz) lime juice",
-          "100 ml (3.4 oz) ginger beer",
-          "1 slice chopped cucumber",
-          "1 slice chopped lemon",
-          "Ice"
-        ],
-        cuttlery: [
-          "Highball glass",
-          "Jigger or shot measure",
-          "Knife and cutting board"
-        ],
-        steps: [
-          "Fill a highball glass with ice.",
-          "Pour in the gin and freshly squeezed lime juice.",
-          "Top with ginger beer and garnish with cucumber and lemon slices."
-        ]
-      }
- ] 
-      }  
-    ],
-      // Final Date Pass text
+          id: "cocktails",
+          icon: "🍸",
+          title: "5. Cocktails",
+          options: [
+            {
+              icon: "🍸",
+              title: "Amaretto Sour",
+              desc: "Vegan because why would I use raw eggs?",
+              recipe: {
+                time: "5 min",
+                servings: "1 serving",
+                ingredients: [
+                  "1 1/2 oz amaretto",
+                  "1 oz lemon juice",
+                  "1 tsp rich simple syrup (2:1 sugar to water)",
+                  "1 oz aquafaba (strained liquid from a can of chickpeas)",
+                  "Brandied cherry (for garnish)",
+                  "Lemon twist (for garnish)"
+                ],
+                cutlery: [
+                  "Cocktail shaker",
+                  "Strainer",
+                  "Jigger or shot measure",
+                  "Old fashioned glass"
+                ],
+                steps: [
+                  "Add the amaretto, lemon juice, simple syrup, and aquafaba to a shaker, then dry shake (without ice) for 10 seconds.",
+                  "Open the shaker, fill with ice, and shake vigorously for 30 seconds.",
+                  "Strain into an old fashioned glass over fresh ice and garnish with a brandied cherry and a lemon twist."
+                ]
+              }
+            },
+            {
+              icon: "🍋",
+              title: "Caipirinha",
+              desc: "And play samba",
+              recipe: {
+                time: "5 min",
+                servings: "2 servings",
+                ingredients: [
+                  "5 whole limes (juice 3 for ~1/3 cup juice; cut 2 into 8 pieces each)",
+                  "3 tbsp sugar",
+                  "3/4 cup cachaça",
+                  "Ice to taste"
+                ],
+                cutlery: [
+                  "Cocktail muddler",
+                  "Citrus juicer / reamer",
+                  "Mixing glass or cup",
+                  "Stirring spoon",
+                  "2 serving glasses"
+                ],
+                steps: [
+                  "Juice 3 limes to get about 1/3 cup of juice and set aside; cut the remaining 2 limes into 8 pieces each.",
+                  "Add the lime pieces and 3 tbsp sugar to a cup and muddle until juiced and combined.",
+                  "Add the reserved lime juice and 3/4 cup cachaça, then stir gently for about 2 minutes until the sugar dissolves.",
+                  "Fill 2 glasses with ice and pour the caipirinha over top."
+                ]
+              }
+            },
+            {
+              icon: "🌅",
+              title: "Sex on the Beach",
+              desc: "Fruity peach schnapps, vodka, and tropical juices.",
+              recipe: {
+                time: "5 min",
+                servings: "1 serving",
+                ingredients: [
+                  "Ice cubes",
+                  "1 oz peach schnapps liqueur",
+                  "1 oz orange juice",
+                  "1 oz pineapple juice",
+                  "1 oz vodka",
+                  "2 oz cranberry juice",
+                  "Orange slice and maraschino cherry (for garnish)"
+                ],
+                cutlery: [
+                  "Collins or highball glass",
+                  "Jigger or shot measure",
+                  "Bar spoon / stirrer"
+                ],
+                steps: [
+                  "Fill a Collins glass with ice.",
+                  "Pour in the peach schnapps, orange juice, pineapple juice, and vodka, then stir to combine.",
+                  "Top with cranberry juice and garnish with an orange wedge and maraschino cherry."
+                ]
+              }
+            },
+            {
+              icon: "🫗",
+              title: "Munich Mule",
+              desc: "Crisp gin, lime, and spicy ginger beer twist.",
+              recipe: {
+                time: "5 min",
+                servings: "1 serving",
+                ingredients: [
+                  "50 ml (1.7 oz) gin",
+                  "20 ml (0.7 oz) lime juice",
+                  "100 ml (3.4 oz) ginger beer",
+                  "1 slice chopped cucumber",
+                  "1 slice chopped lemon",
+                  "Ice"
+                ],
+                cutlery: [
+                  "Highball glass",
+                  "Jigger or shot measure",
+                  "Knife and cutting board"
+                ],
+                steps: [
+                  "Fill a highball glass with ice.",
+                  "Pour in the gin and freshly squeezed lime juice.",
+                  "Top with ginger beer and garnish with cucumber and lemon slices."
+                ]
+              }
+            }
+          ]
+        }
+      ],
+
       finalPass: {
         badge: "Quest Complete",
         title: "Your Official Date Pass 🎟️",
@@ -798,7 +799,6 @@
 
     /* =========================================================================
        ⚙️ 2. GAME STATE
-       Step 0 = Intro | Step 1 = Main Categories | Step 2 = Sub-Categories | Step 3 = Sub-Sub-Categories | Step 4 = Final Date Pass
        ========================================================================= */
     const state = {
       step: 0,
@@ -807,7 +807,6 @@
       subActivity: null
     };
 
-    // Grab HTML elements we will update dynamically
     const stageEl = document.getElementById("stage");
     const progressWrap = document.getElementById("progressWrap");
     const stepLabel = document.getElementById("stepLabel");
@@ -841,7 +840,6 @@
     function render() {
       updateProgress();
 
-      // SCREEN 0: Welcome / Intro
       if (state.step === 0) {
         stageEl.innerHTML = `
           <div class="screen">
@@ -854,7 +852,6 @@
         return;
       }
 
-      // SCREEN 1: Main Categories
       if (state.step === 1) {
         const cards = GAME_DATA.categories.map((cat, idx) => `
           <button class="choice-btn" onclick="pickCategory(${idx})">
@@ -876,7 +873,6 @@
         return;
       }
 
-      // SCREEN 2: Sub-Categories
       if (state.step === 2) {
         const cards = state.category.options.map((opt, idx) => {
           const hasRecipe = Boolean(opt.recipe);
@@ -912,8 +908,8 @@
         return;
       }
 
-      // SCREEN 3: Sub-Sub-Categories (e.g., Movie choices inside "Movie + Popcorn")
       if (state.step === 3) {
+        const heading = state.activity.subPrompt || "Pick an option";
         const cards = state.activity.subOptions.map((sub, idx) => `
           <button class="choice-btn" onclick="pickSubActivity(${idx})">
             <div class="choice-icon">${sub.icon}</div>
@@ -927,7 +923,7 @@
         stageEl.innerHTML = `
           <div class="screen">
             <div class="badge">Stage 3 • ${state.activity.title}</div>
-            <h1>${state.activity.icon} Pick your movie</h1>
+            <h1>${state.activity.icon} ${heading}</h1>
             <p class="subtitle">Tap an option to unlock your Date Pass.</p>
             <div class="choices">${cards}</div>
             <button class="back-btn" onclick="goStep(2)">← Back to ${state.category.title}</button>
@@ -936,7 +932,6 @@
         return;
       }
 
-      // SCREEN 4: Final Date Pass
       if (state.step === 4) {
         launchConfetti();
         const activityDisplay = state.subActivity
@@ -983,7 +978,7 @@
       const opt = state.category.options[idx];
       if (!opt || !opt.recipe) return;
 
-      const { time, servings, ingredients, cuttlery, steps } = opt.recipe;
+      const { time, servings, ingredients, cutlery, steps } = opt.recipe;
       recipeModalCard.innerHTML = `
         <div class="badge">Recipe Card</div>
         <h1>${opt.icon} ${opt.title}</h1>
@@ -995,10 +990,10 @@
           <h3>Ingredients</h3>
           <ul>${ingredients.map(item => `<li>${item}</li>`).join("")}</ul>
         </div>
-        ${cuttlery && cuttlery.length ? `
+        ${cutlery && cutlery.length ? `
           <div class="modal-section">
             <h3>Tools & Cutlery</h3>
-            <ul>${cuttlery.map(tool => `<li>${tool}</li>`).join("")}</ul>
+            <ul>${cutlery.map(tool => `<li>${tool}</li>`).join("")}</ul>
           </div>
         ` : ""}
         <div class="modal-section">
@@ -1052,7 +1047,7 @@
       goStep(4);
     }
 
-    function copyPass() {
+    async function copyPass() {
       const activityDisplay = state.subActivity
         ? `${state.activity.icon} ${state.activity.title} → ${state.subActivity.icon} ${state.subActivity.title}`
         : `${state.activity.icon} ${state.activity.title}`;
@@ -1062,13 +1057,26 @@
         `• Main Category: ${state.category.icon} ${state.category.title}\n` +
         `• Activity: ${activityDisplay}`;
 
-      navigator.clipboard.writeText(text).then(() => {
-        const btn = document.getElementById("copyBtn");
+      const btn = document.getElementById("copyBtn");
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+
+      if (btn) {
         btn.textContent = "✅ Copied! Paste it in our chat";
         setTimeout(() => {
           btn.textContent = "📋 Copy Date Pass to Send";
         }, 3000);
-      });
+      }
     }
 
     /* =========================================================================
@@ -1112,7 +1120,6 @@
       draw();
     }
 
-    // Start the app on load
     render();
   </script>
 </body>
