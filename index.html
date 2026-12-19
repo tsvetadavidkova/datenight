@@ -499,59 +499,6 @@
           // Note: Adding a "recipe: { ... }" block automatically shows the "📖 Recipe" button
           options: [
             {
-              icon: "🍮",
-              title: "Souffle",
-              desc: "Team up for a warm, airy bake.",
-              recipe: {
-                time: "30 min",
-                servings: "4",
-                ingredients: [
-                  "100 g couverture or dark chocolate",
-                  "100 g sweet cream butter + extra for greasing",
-                  "50 g all-purpose flour",
-                  "0.5 tsp ground cinnamon",
-                  "100 g sugar + extra for coating",
-                  "3 eggs"
-                ],
-                cuttlery: [
-                  "4 soufflé ramekins",
-                  "Heatproof bowl and saucepan (for water bath)",
-                  "Chef's knife and cutting board",
-                  "Whisk or spoon",
-                  "Measuring spoons / kitchen scale"
-                ],
-                steps: [
-                  "Preheat the oven to 170°C (top and bottom heat, no fan).",
-                  "Butter 4 soufflé ramekins and coat the insides with sugar.",
-                  "Roughly chop the chocolate and melt it with the butter in a water bath.",
-                  "Add the flour, cinnamon, sugar, and eggs, remove from the heat, and stir until the sugar has dissolved.",
-                  "Divide the chocolate batter among the prepared ramekins and bake on the middle rack for about 15–20 minutes.",
-                  "Serve hot so the centers stay soft and liquid."
-                ]
-              }
-            },
-            {
-              icon: "🍫",
-              title: "Mousse au chocolat",
-              desc: "Rich chocolate mousse for two.",
-              recipe: {
-                time: "25 min + chill",
-                servings: "2–3 servings",
-                ingredients: [
-                  "150 g dark chocolate (70%)",
-                  "3 large eggs, separated",
-                  "2 tbsp sugar",
-                  "Pinch of salt"
-                ],
-                steps: [
-                  "Melt chocolate over a bowl of simmering water and let cool slightly.",
-                  "Whisk egg yolks into the melted chocolate.",
-                  "Whip egg whites with salt and sugar to soft peaks.",
-                  "Fold whites into chocolate gently and chill at least 2 hours."
-                ]
-              }
-            },
-            {
               icon: "🍪",
               title: "Ginger Cookies",
               desc: "Spiced cut-out cookies baked until golden.",
@@ -620,26 +567,70 @@
   }
 },
             {
-              icon: "🍽️",
-              title: "Fancy dinner/lunch",
-              desc: "Multi-course meal with plated presentation.",
+  icon: "🍫",
+  title: "Mousse au chocolat",
+  desc: "Rich, airy dark chocolate mousse without gelatin.",
+  recipe: {
+    time: "20 min + 2 hr chill",
+    servings: "4 servings",
+    ingredients: [
+      "3 medium eggs",
+      "200 ml heavy cream",
+      "50 g butter",
+      "200 g dark chocolate (over 70% cocoa)",
+      "40 g sugar",
+      "2 tbsp hot water",
+      "Chocolate sprinkles (optional, for garnish)"
+    ],
+    cuttlery: [
+      "Heatproof bowl and saucepan (for water bath)",
+      "Mixing bowls (for egg whites, cream, and yolks)",
+      "Hand mixer or whisk",
+      "Spatula / rubber scraper (for folding)",
+      "Dessert glasses or bowls (for chilling)"
+    ],
+    steps: [
+      "Separate the eggs, then whip the egg whites and the heavy cream until stiff in separate bowls.",
+      "Gently melt the butter and chocolate over a warm water bath, then let cool to hand warmth.",
+      "In a large bowl, beat the egg yolks with 2 tbsp hot water, then stir in the sugar until pale and creamy.",
+      "Fold in the melted chocolate, then immediately fold in the whipped egg whites and whipped cream by hand (do not use an electric mixer).",
+      "Chill in the fridge for at least 2 hours, let sit for 10–15 minutes before serving so it isn't too cold, and garnish with chocolate sprinkles if desired."
+    ]
+  }
+},
+            {
+              icon: "🍮",
+              title: "Souffle",
+              desc: "Team up for a warm, airy bake.",
               recipe: {
-                time: "45 min",
-                servings: "2 servings",
+                time: "30 min",
+                servings: "4",
                 ingredients: [
-                  "250 g pasta or protein of choice",
-                  "Garlic, olive oil, butter, and herbs",
-                  "Greens for a side salad",
-                  "Grated cheese or lemon wedges to finish"
+                  "100 g couverture or dark chocolate",
+                  "100 g sweet cream butter + extra for greasing",
+                  "50 g all-purpose flour",
+                  "0.5 tsp ground cinnamon",
+                  "100 g sugar + extra for coating",
+                  "3 eggs"
+                ],
+                cuttlery: [
+                  "4 soufflé ramekins",
+                  "Heatproof bowl and saucepan (for water bath)",
+                  "Chef's knife and cutting board",
+                  "Whisk or spoon",
+                  "Measuring spoons / kitchen scale"
                 ],
                 steps: [
-                  "Toss salad greens with dressing and set plates first.",
-                  "Cook main dish, building a quick pan sauce with aromatics.",
-                  "Plate neatly with herbs and serve warm."
+                  "Preheat the oven to 170°C (top and bottom heat, no fan).",
+                  "Butter 4 soufflé ramekins and coat the insides with sugar.",
+                  "Roughly chop the chocolate and melt it with the butter in a water bath.",
+                  "Add the flour, cinnamon, sugar, and eggs, remove from the heat, and stir until the sugar has dissolved.",
+                  "Divide the chocolate batter among the prepared ramekins and bake on the middle rack for about 15–20 minutes.",
+                  "Serve hot so the centers stay soft and liquid."
                 ]
               }
             }
-          ]
+            ]
         },
         {
           id: "going-out",
