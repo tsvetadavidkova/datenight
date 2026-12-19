@@ -39,7 +39,7 @@
 
     .app {
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       position: relative;
       z-index: 2;
     }
@@ -181,6 +181,67 @@
       line-height: 1.4;
     }
 
+    /* Option card with optional recipe button */
+    .option-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-main {
+      background: none;
+      border: none;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 0;
+    }
+
+    .option-main:hover strong {
+      color: #ff9eb5;
+    }
+
+    .option-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .recipe-btn,
+    .select-btn {
+      flex: 1;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--card-border);
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .recipe-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+    .recipe-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .select-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: none;
+    }
+    .select-btn:hover {
+      opacity: 0.95;
+    }
+
     .primary-btn {
       width: 100%;
       border: none;
@@ -198,10 +259,6 @@
     .primary-btn:hover {
       opacity: 0.95;
       transform: translateY(-1px);
-    }
-
-    .primary-btn:active {
-      transform: scale(0.98);
     }
 
     .back-btn {
@@ -287,6 +344,72 @@
       background: rgba(255, 255, 255, 0.18);
     }
 
+    /* Recipe Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 5, 18, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 30;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 85dvh;
+      overflow-y: auto;
+      background: #1b1736;
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    .modal-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 10px 0 16px;
+      font-size: 0.82rem;
+      color: #ffd6e0;
+    }
+    .modal-meta span {
+      background: rgba(255, 107, 139, 0.16);
+      border: 1px solid rgba(255, 107, 139, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .modal-section {
+      margin-bottom: 16px;
+    }
+    .modal-section h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #ff9eb5;
+      margin-bottom: 8px;
+    }
+    .modal-section ul,
+    .modal-section ol {
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+    .modal-section li {
+      margin-bottom: 5px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
     canvas#confetti {
       position: fixed;
       inset: 0;
@@ -312,12 +435,16 @@
     <div id="stage"></div>
   </main>
 
+  <div class="modal-backdrop" id="recipeModal" onclick="closeRecipeOnBackdrop(event)">
+    <div class="modal-card" id="recipeModalCard"></div>
+  </div>
+
   <script>
     const GAME_DATA = {
       intro: {
         badge: "Player 1 Ready",
         title: "Date Night Quest ✨",
-        subtitle: "Pick a numbered main category, click a sub-category underneath it, and grab a bonus perk to lock in your Date Pass.",
+        subtitle: "Pick a numbered main category, click a sub-category underneath it (preview recipes on Cooking/Baking), and grab a bonus perk.",
         buttonText: "Start the Quest ->"
       },
 
@@ -337,11 +464,110 @@
           icon: "🍳",
           title: "2. Cooking/Baking",
           options: [
-            { icon: "🍮", title: "Souffle", desc: "Team up for a warm, airy bake." },
-            { icon: "🍫", title: "Mousse au chocolat", desc: "Rich chocolate mousse for two." },
-            { icon: "🍪", title: "Cookies", desc: "Mix, bake, and steal warm dough." },
-            { icon: "🥧", title: "Pie/Cake", desc: "Bake and decorate a centerpiece dessert." },
-            { icon: "🍽️", title: "Fancy dinner/lunch", desc: "Multi-course meal with plated presentation." }
+            {
+              icon: "🍮",
+              title: "Souffle",
+              desc: "Team up for a warm, airy bake.",
+              recipe: {
+                time: "35 min",
+                servings: "2 ramekins",
+                ingredients: [
+                  "3 tbsp unsalted butter + extra for greasing",
+                  "3 tbsp sugar + extra for coating",
+                  "3 tbsp all-purpose flour",
+                  "3/4 cup warm milk",
+                  "3 egg yolks",
+                  "4 egg whites"
+                ],
+                steps: [
+                  "Preheat oven to 190°C (375°F) and butter/sugar two ramekins.",
+                  "Melt butter, whisk in flour, then slowly add warm milk until thick.",
+                  "Cool slightly, whisk in egg yolks, then gently fold in whipped egg whites.",
+                  "Bake 15–18 minutes until puffed and golden; serve immediately."
+                ]
+              }
+            },
+            {
+              icon: "🍫",
+              title: "Mousse au chocolat",
+              desc: "Rich chocolate mousse for two.",
+              recipe: {
+                time: "25 min + chill",
+                servings: "2–3 servings",
+                ingredients: [
+                  "150 g dark chocolate (70%)",
+                  "3 large eggs, separated",
+                  "2 tbsp sugar",
+                  "Pinch of salt"
+                ],
+                steps: [
+                  "Melt chocolate over a bowl of simmering water and let cool slightly.",
+                  "Whisk egg yolks into the melted chocolate.",
+                  "Whip egg whites with salt and sugar to soft peaks.",
+                  "Fold whites into chocolate gently and chill at least 2 hours."
+                ]
+              }
+            },
+            {
+              icon: "🍪",
+              title: "Cookies",
+              desc: "Mix, bake, and steal warm dough.",
+              recipe: {
+                time: "25 min",
+                servings: "12–14 cookies",
+                ingredients: [
+                  "115 g softened butter",
+                  "150 g brown + white sugar mix",
+                  "1 egg + 1 tsp vanilla",
+                  "180 g flour + 1/2 tsp baking soda",
+                  "150 g chocolate chips"
+                ],
+                steps: [
+                  "Cream butter and sugars, then beat in egg and vanilla.",
+                  "Stir in flour and baking soda, then fold in chocolate chips.",
+                  "Scoop onto a lined tray and bake at 175°C (350°F) for 9–11 minutes."
+                ]
+              }
+            },
+            {
+              icon: "🥧",
+              title: "Pie/Cake",
+              desc: "Bake and decorate a centerpiece dessert.",
+              recipe: {
+                time: "60 min",
+                servings: "4–6 slices",
+                ingredients: [
+                  "1 ready-made crust or simple sponge base",
+                  "Fruit filling or whipped cream + berries",
+                  "2 tbsp powdered sugar for dusting"
+                ],
+                steps: [
+                  "Prep your base and cool completely before assembling.",
+                  "Layer filling or frosting, then decorate together.",
+                  "Chill briefly so slices hold their shape."
+                ]
+              }
+            },
+            {
+              icon: "🍽️",
+              title: "Fancy dinner/lunch",
+              desc: "Multi-course meal with plated presentation.",
+              recipe: {
+                time: "45 min",
+                servings: "2 servings",
+                ingredients: [
+                  "250 g pasta or protein of choice",
+                  "Garlic, olive oil, butter, and herbs",
+                  "Greens for a side salad",
+                  "Grated cheese or lemon wedges to finish"
+                ],
+                steps: [
+                  "Toss salad greens with dressing and set plates first.",
+                  "Cook main dish, building a quick pan sauce with aromatics.",
+                  "Plate neatly with herbs and serve warm."
+                ]
+              }
+            }
           ]
         },
         {
@@ -396,6 +622,8 @@
     const stepLabel = document.getElementById("stepLabel");
     const stepPercent = document.getElementById("stepPercent");
     const progressFill = document.getElementById("progressFill");
+    const recipeModal = document.getElementById("recipeModal");
+    const recipeModalCard = document.getElementById("recipeModalCard");
 
     function updateProgress() {
       if (state.step === 0 || state.step === 4) {
@@ -447,21 +675,30 @@
       }
 
       if (state.step === 2) {
-        const cards = state.category.options.map((opt, idx) => `
-          <button class="choice-btn" onclick="pickActivity(${idx})">
-            <div class="choice-icon">${opt.icon}</div>
-            <div class="choice-text">
-              <strong>${opt.title}</strong>
-              <span>${opt.desc}</span>
+        const cards = state.category.options.map((opt, idx) => {
+          const hasRecipe = Boolean(opt.recipe);
+          return `
+            <div class="option-card">
+              <button class="option-main" onclick="pickActivity(${idx})">
+                <div class="choice-icon">${opt.icon}</div>
+                <div class="choice-text">
+                  <strong>${opt.title}</strong>
+                  <span>${opt.desc}</span>
+                </div>
+              </button>
+              <div class="option-actions">
+                ${hasRecipe ? `<button class="recipe-btn" onclick="openRecipe(${idx})">📖 Recipe</button>` : ""}
+                <button class="select-btn" onclick="pickActivity(${idx})">Choose this</button>
+              </div>
             </div>
-          </button>
-        `).join("");
+          `;
+        }).join("");
 
         stageEl.innerHTML = `
           <div class="screen">
             <div class="badge">Level 2 • ${state.category.title}</div>
             <h1>Choose a sub-category</h1>
-            <p class="subtitle">Tap the exact date option you want.</p>
+            <p class="subtitle">Tap a dish or activity to choose it${state.category.options.some(o => o.recipe) ? ", or open a recipe first" : ""}.</p>
             <div class="choices">${cards}</div>
             <button class="back-btn" onclick="goStep(1)">← Back to main categories</button>
           </div>
@@ -530,6 +767,42 @@
           </div>
         `;
       }
+    }
+
+    function openRecipe(idx) {
+      const opt = state.category.options[idx];
+      if (!opt || !opt.recipe) return;
+
+      const { time, servings, ingredients, steps } = opt.recipe;
+      recipeModalCard.innerHTML = `
+        <div class="badge">Recipe Card</div>
+        <h1>${opt.icon} ${opt.title}</h1>
+        <div class="modal-meta">
+          <span>⏱️ ${time}</span>
+          <span>🍽️ ${servings}</span>
+        </div>
+        <div class="modal-section">
+          <h3>Ingredients</h3>
+          <ul>${ingredients.map(item => `<li>${item}</li>`).join("")}</ul>
+        </div>
+        <div class="modal-section">
+          <h3>Steps</h3>
+          <ol>${steps.map(step => `<li>${step}</li>`).join("")}</ol>
+        </div>
+        <div class="modal-actions">
+          <button class="recipe-btn" onclick="closeRecipe()">Close</button>
+          <button class="select-btn" onclick="closeRecipe(); pickActivity(${idx});">Choose this</button>
+        </div>
+      `;
+      recipeModal.classList.add("open");
+    }
+
+    function closeRecipe() {
+      recipeModal.classList.remove("open");
+    }
+
+    function closeRecipeOnBackdrop(event) {
+      if (event.target === recipeModal) closeRecipe();
     }
 
     function goStep(step) {
