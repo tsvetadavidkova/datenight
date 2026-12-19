@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- BROWSER TAB TITLE: Change this to whatever you want shown on the browser tab -->
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Date Night Quest ✨</title>
 
   <style>
@@ -498,33 +503,33 @@
               title: "Souffle",
               desc: "Team up for a warm, airy bake.",
               recipe: {
-              time: "30 min",
-              servings: "for four",
-              ingredients: [
-              "100 g couverture or dark chocolate",
-              "100 g sweet cream butter + extra for greasing",
-              "50 g all-purpose flour",
-              "0.5 tsp ground cinnamon",
-              "100 g sugar + extra for coating",
-              "3 eggs"
-              ],
-              cuttlery: [
-               "4 soufflé ramekins",
-               "Heatproof bowl and saucepan (for water bath)",
-               "Chef's knife and cutting board",
-    "Whisk or spoon",
-    "Measuring spoons / kitchen scale"
-  ],
-  steps: [
-    "Preheat the oven to 170°C (top and bottom heat, no fan).",
-    "Butter 4 soufflé ramekins and coat the insides with sugar.",
-    "Roughly chop the chocolate and melt it with the butter in a water bath.",
-    "Add the flour, cinnamon, sugar, and eggs, remove from the heat, and stir until the sugar has dissolved.",
-    "Divide the chocolate batter among the prepared ramekins and bake on the middle rack for about 15–20 minutes.",
-    "Serve hot so the centers stay soft and liquid."
-  ]
-                }
-},
+                time: "30 min",
+                servings: "for four",
+                ingredients: [
+                  "100 g couverture or dark chocolate",
+                  "100 g sweet cream butter + extra for greasing",
+                  "50 g all-purpose flour",
+                  "0.5 tsp ground cinnamon",
+                  "100 g sugar + extra for coating",
+                  "3 eggs"
+                ],
+                cuttlery: [
+                  "4 soufflé ramekins",
+                  "Heatproof bowl and saucepan (for water bath)",
+                  "Chef's knife and cutting board",
+                  "Whisk or spoon",
+                  "Measuring spoons / kitchen scale"
+                ],
+                steps: [
+                  "Preheat the oven to 170°C (top and bottom heat, no fan).",
+                  "Butter 4 soufflé ramekins and coat the insides with sugar.",
+                  "Roughly chop the chocolate and melt it with the butter in a water bath.",
+                  "Add the flour, cinnamon, sugar, and eggs, remove from the heat, and stir until the sugar has dissolved.",
+                  "Divide the chocolate batter among the prepared ramekins and bake on the middle rack for about 15–20 minutes.",
+                  "Serve hot so the centers stay soft and liquid."
+                ]
+              }
+            },
             {
               icon: "🍫",
               title: "Mousse au chocolat",
@@ -619,7 +624,7 @@
             { icon: "☕", title: "Coffee shop", desc: "Cozy drinks, pastries, and long talks." }
           ]
         },
-       {
+        {
           id: "chill-home",
           icon: "🛋️",
           title: "4. Chill time at home",
@@ -822,7 +827,7 @@
       const opt = state.category.options[idx];
       if (!opt || !opt.recipe) return;
 
-      const { time, servings, ingredients, steps } = opt.recipe;
+      const { time, servings, ingredients, cuttlery, steps } = opt.recipe;
       recipeModalCard.innerHTML = `
         <div class="badge">Recipe Card</div>
         <h1>${opt.icon} ${opt.title}</h1>
@@ -834,6 +839,12 @@
           <h3>Ingredients</h3>
           <ul>${ingredients.map(item => `<li>${item}</li>`).join("")}</ul>
         </div>
+        ${cuttlery && cuttlery.length ? `
+          <div class="modal-section">
+            <h3>Tools & Cutlery</h3>
+            <ul>${cuttlery.map(tool => `<li>${tool}</li>`).join("")}</ul>
+          </div>
+        ` : ""}
         <div class="modal-section">
           <h3>Steps</h3>
           <ol>${steps.map(step => `<li>${step}</li>`).join("")}</ol>
@@ -937,3 +948,4 @@
   </script>
 </body>
 </html>
+
