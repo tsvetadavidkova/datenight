@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Date Night Quest ✨</title>
+  <style>
+    :root {
+      --bg-1: #0f0c29;
+      --bg-2: #302b63;
+      --bg-3: #24243e;
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --card-hover: rgba(255, 255, 255, 0.16);
+      --accent: #ff6b8b;
+      --accent-2: #ff9a76;
+      --text: #ffffff;
+      --muted: #c7c5d8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-bottom: 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .progress-wrap.visible {
+      opacity: 1;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .progress-bar {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Main Card Container */
+    .screen {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      animation: cardEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 107, 139, 0.18);
+      color: #ff9eb5;
+      border: 1px solid rgba(255, 107, 139, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    /* Choice Cards */
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .choice-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .choice-btn:hover {
+      background: var(--card-hover);
+      border-color: rgba(255, 107, 139, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .choice-btn:active {
+      transform: scale(0.98);
+    }
+
+    .choice-icon {
+      font-size: 1.7rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .choice-text strong {
+      display: block;
+      font-size: 1.02rem;
+      margin-bottom: 3px;
+    }
+
+    .choice-text span {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* Primary & Secondary Buttons */
+    .primary-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 107, 139, 0.35);
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .primary-btn:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .back-btn:hover {
+      color: #fff;
+    }
+
+    /* Date Pass Ticket */
+    .ticket {
+      background: rgba(15, 12, 41, 0.65);
+      border: 1.5px dashed rgba(255, 154, 118, 0.55);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .ticket-row {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .ticket-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .ticket-row:first-child {
+      padding-top: 0;
+    }
+
+    .ticket-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #ff9eb5;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .ticket-value {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .secret-box {
+      background: rgba(255, 107, 139, 0.12);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 14px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: #ffd6e0;
+    }
+
+    .share-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .secondary-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--card-border);
+      color: #fff;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.18s ease;
+    }
+    .secondary-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    canvas#confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <main class="app">
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-meta">
+        <span id="stepLabel">Stage 1 of 3</span>
+        <span id="stepPercent">33%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div id="stage"></div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // ✏️ EDIT THIS SECTION TO CUSTOMIZE YOUR DATE GAME
+    // =========================================================================
+    const GAME_DATA = {
+      intro: {
+        badge: "Player 1 Ready",
+        title: "Date Night Quest ✨",
+        subtitle: "Your mission: pick the vibe, choose the main event, and unlock a bonus perk. No wrong answers—I'll handle the rest.",
+        buttonText: "Start the Quest →"
+      },
+
+      // Stage 1: Categories -> Each category has its own Stage 2 options
+      categories: [
+        {
+          id: "cozy",
+          icon: "🕯️",
+          title: "Cozy Night In",
+          desc: "Comfy clothes, zero crowds, maximum chill.",
+          options: [
+            { icon: "🏰", title: "Blanket Fort + Movie Marathon", desc: "Pillows everywhere, fairy lights, and your pick of movies." },
+            { icon: "🍝", title: "Cook a 3-Course Meal Together", desc: "Music on, drinks poured, we make dinner from scratch." },
+            { icon: "🎲", title: "Board Game & Trivia Showdown", desc: "Winner gets bragging rights (and picks dessert)." }
+          ]
+        },
+        {
+          id: "foodie",
+          icon: "🍜",
+          title: "Food Adventure",
+          desc: "Dress up a little and go eat something amazing.",
+          options: [
+            { icon: "🍣", title: "Sushi & Cocktails", desc: "Our favorite rolls + trying one wild new drink." },
+            { icon: "🌮", title: "Street Food Crawl", desc: "3 stops, 3 different bites, zero sitting still." },
+            { icon: "🍰", title: "Late-Night Dessert Tour", desc: "Skip straight to gelato, crepes, and hot chocolate." }
+          ]
+        },
+        {
+          id: "active",
+          icon: "🕹️",
+          title: "Out & About",
+          desc: "Get out of the house and do something fun.",
+          options: [
+            { icon: "🎳", title: "Arcade + Bowling Night", desc: "Friendly competition for tickets and high scores." },
+            { icon: "🌅", title: "Sunset Walk & Coffee", desc: "Golden hour stroll with warm drinks in hand." },
+            { icon: "🚗", title: "Night Drive + Playlist", desc: "Windows cracked, scenic route, and late-night snacks." }
+          ]
+        },
+        {
+          id: "wildcard",
+          icon: "🎲",
+          title: "Mystery Wildcard",
+          desc: "Let fate decide—I have a secret plan ready.",
+          options: [
+            { icon: "🎁", title: "Total Surprise Date", desc: "I pick everything. You just show up looking cute." },
+            { icon: "🪙", title: "Coin-Flip Adventure", desc: "We flip a coin at every turn to see where we end up." }
+          ]
+        }
+      ],
+
+      // Stage 3: Bonus Perks (shown after Stage 2)
+      twists: [
+        { icon: "🎧", title: "Full Aux Control", desc: "You control 100% of the music all night." },
+        { icon: "📵", title: "No-Phones Mode", desc: "2 hours completely offline—just us." },
+        { icon: "🍦", title: "Guaranteed Dessert Detour", desc: "No matter what we pick, ice cream/boba is mandatory." },
+        { icon: "💆", title: "VIP Treatment", desc: "Includes a 15-minute shoulder/back massage at the end." }
+      ],
+
+      // Final Ticket Reveal
+      finalPass: {
+        badge: "Quest Complete",
+        title: "Your Official Date Pass 🎟️",
+        secretNote: "🔒 Secret Unlock: Be ready by 7:30 PM! Send me your pass below so I can lock everything in."
+      }
+    };
+    // =========================================================================
+
+    const state = {
+      step: 0, // 0 = intro, 1 = category, 2 = activity, 3 = twist, 4 = pass
+      category: null,
+      activity: null,
+      twist: null
+    };
+
+    const stageEl = document.getElementById("stage");
+    const progressWrap = document.getElementById("progressWrap");
+    const stepLabel = document.getElementById("stepLabel");
+    const stepPercent = document.getElementById("stepPercent");
+    const progressFill = document.getElementById("progressFill");
+
+    function updateProgress() {
+      if (state.step === 0 || state.step === 4) {
+        progressWrap.classList.remove("visible");
+        return;
+      }
+      progressWrap.classList.add("visible");
+      const pct = Math.round((state.step / 3) * 100);
+      stepLabel.textContent = `Stage ${state.step} of 3`;
+      stepPercent.textContent = `${pct}%`;
+      progressFill.style.width = `${pct}%`;
+    }
+
+    function render() {
+      updateProgress();
+
+      if (state.step === 0) {
+        stageEl.innerHTML = `
+          <div class="screen">
+            <div class="badge">${GAME_DATA.intro.badge}</div>
+            <h1>${GAME_DATA.intro.title}</h1>
+            <p class="subtitle">${GAME_DATA.intro.subtitle}</p>
+            <button class="primary-btn" onclick="goStep(1)">${GAME_DATA.intro.buttonText}</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.step === 1) {
+        const cards = GAME_DATA.categories.map((cat, idx) => `
+          <button class="choice-btn" onclick="pickCategory(${idx})">
+            <div class="choice-icon">${cat.icon}</div>
+            <div class="choice-text">
+              <strong>${cat.title}</strong>
+              <span>${cat.desc}</span>
+            </div>
+          </button>
+        `).join("");
+
+        stageEl.innerHTML = `
+          <div class="screen">
+            <div class="badge">Level 1 • The Vibe</div>
+            <h1>What's the mood?</h1>
+            <p class="subtitle">Pick a category to unlock tonight's options.</p>
+            <div class="choices">${cards}</div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.step === 2) {
+        const cards = state.category.options.map((opt, idx) => `
+          <button class="choice-btn" onclick="pickActivity(${idx})">
+            <div class="choice-icon">${opt.icon}</div>
+            <div class="choice-text">
+              <strong>${opt.title}</strong>
+              <span>${opt.desc}</span>
+            </div>
+          </button>
+        `).join("");
+
+        stageEl.innerHTML = `
+          <div class="screen">
+            <div class="badge">Level 2 • ${state.category.title}</div>
+            <h1>Choose the main event</h1>
+            <p class="subtitle">Pick whichever sounds best right now.</p>
+            <div class="choices">${cards}</div>
+            <button class="back-btn" onclick="goStep(1)">← Change category</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.step === 3) {
+        const cards = GAME_DATA.twists.map((tw, idx) => `
+          <button class="choice-btn" onclick="pickTwist(${idx})">
+            <div class="choice-icon">${tw.icon}</div>
+            <div class="choice-text">
+              <strong>${tw.title}</strong>
+              <span>${tw.desc}</span>
+            </div>
+          </button>
+        `).join("");
+
+        stageEl.innerHTML = `
+          <div class="screen">
+            <div class="badge">Level 3 • Bonus Power-Up</div>
+            <h1>Pick one extra perk</h1>
+            <p class="subtitle">Every quest needs a power-up.</p>
+            <div class="choices">${cards}</div>
+            <button class="back-btn" onclick="goStep(2)">← Back to options</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.step === 4) {
+        launchConfetti();
+        const summaryText = encodeURIComponent(
+          `🎟️ My Date Night Quest Pass!\n` +
+          `• Vibe: ${state.category.icon} ${state.category.title}\n` +
+          `• Plan: ${state.activity.icon} ${state.activity.title}\n` +
+          `• Bonus Perk: ${state.twist.icon} ${state.twist.title}`
+        );
+
+        stageEl.innerHTML = `
+          <div class="screen">
+            <div class="badge">${GAME_DATA.finalPass.badge}</div>
+            <h1>${GAME_DATA.finalPass.title}</h1>
+            <div class="ticket">
+              <div class="ticket-row">
+                <div class="ticket-label">Vibe</div>
+                <div class="ticket-value">${state.category.icon} ${state.category.title}</div>
+              </div>
+              <div class="ticket-row">
+                <div class="ticket-label">Main Event</div>
+                <div class="ticket-value">${state.activity.icon} ${state.activity.title}</div>
+              </div>
+              <div class="ticket-row">
+                <div class="ticket-label">Bonus Power-Up</div>
+                <div class="ticket-value">${state.twist.icon} ${state.twist.title}</div>
+              </div>
+              <div class="secret-box">${GAME_DATA.finalPass.secretNote}</div>
+            </div>
+
+            <button class="primary-btn" id="copyBtn" onclick="copyPass()">📋 Copy Date Pass to Send</button>
+            <div class="share-grid">
+              <a class="secondary-btn" href="https://wa.me/?text=${summaryText}" target="_blank" rel="noopener">💬 WhatsApp</a>
+              <a class="secondary-btn" href="sms:?&body=${summaryText}">📱 Text / iMessage</a>
+            </div>
+            <button class="back-btn" onclick="goStep(1)">↻ Play again</button>
+          </div>
+        `;
+      }
+    }
+
+    function goStep(step) {
+      state.step = step;
+      render();
+    }
+
+    function pickCategory(idx) {
+      state.category = GAME_DATA.categories[idx];
+      goStep(2);
+    }
+
+    function pickActivity(idx) {
+      state.activity = state.category.options[idx];
+      goStep(3);
+    }
+
+    function pickTwist(idx) {
+      state.twist = GAME_DATA.twists[idx];
+      goStep(4);
+    }
+
+    function copyPass() {
+      const text =
+        `🎟️ My Date Night Quest Pass!\n` +
+        `• Vibe: ${state.category.icon} ${state.category.title}\n` +
+        `• Plan: ${state.activity.icon} ${state.activity.title}\n` +
+        `• Bonus Perk: ${state.twist.icon} ${state.twist.title}`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "✅ Copied! Paste it in our chat";
+        setTimeout(() => {
+          btn.textContent = "📋 Copy Date Pass to Send";
+        }, 3000);
+      });
+    }
+
+    // Lightweight Confetti Celebration
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#ff6b8b", "#ff9a76", "#ffd166", "#a29bfe", "#ffffff"];
+      const pieces = Array.from({ length: 85 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: Math.random() * 8 + 5,
+        h: Math.random() * 5 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speed: Math.random() * 3 + 2.2,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.15
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.speed;
+          p.angle += p.spin;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 180) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    // Initialize
+    render();
+  </script>
+</body>
+</html>
