@@ -181,7 +181,6 @@
       line-height: 1.4;
     }
 
-    /* Option card with optional recipe button */
     .option-card {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--card-border);
@@ -344,7 +343,6 @@
       background: rgba(255, 255, 255, 0.18);
     }
 
-    /* Recipe Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -424,8 +422,8 @@
   <main class="app">
     <div class="progress-wrap" id="progressWrap">
       <div class="progress-meta">
-        <span id="stepLabel">Stage 1 of 3</span>
-        <span id="stepPercent">33%</span>
+        <span id="stepLabel">Stage 1 of 2</span>
+        <span id="stepPercent">50%</span>
       </div>
       <div class="progress-bar">
         <div class="progress-fill" id="progressFill"></div>
@@ -444,7 +442,7 @@
       intro: {
         badge: "Player 1 Ready",
         title: "Date Night Quest ✨",
-        subtitle: "Pick a numbered main category, click a sub-category underneath it (preview recipes on Cooking/Baking), and grab a bonus perk.",
+        subtitle: "Pick a numbered main category, click a sub-category underneath it (preview recipes on Cooking/Baking), and get your Date Pass.",
         buttonText: "Start the Quest ->"
       },
 
@@ -596,13 +594,6 @@
         }
       ],
 
-      twists: [
-        { icon: "🎧", title: "Full Aux Control", desc: "You control 100% of the music all night." },
-        { icon: "📵", title: "No-Phones Mode", desc: "2 hours completely offline—just us." },
-        { icon: "🍦", title: "Guaranteed Dessert Detour", desc: "Ice cream or boba is mandatory." },
-        { icon: "💆", title: "VIP Treatment", desc: "Includes a 15-minute shoulder or back massage." }
-      ],
-
       finalPass: {
         badge: "Quest Complete",
         title: "Your Official Date Pass 🎟️",
@@ -613,8 +604,7 @@
     const state = {
       step: 0,
       category: null,
-      activity: null,
-      twist: null
+      activity: null
     };
 
     const stageEl = document.getElementById("stage");
@@ -626,13 +616,13 @@
     const recipeModalCard = document.getElementById("recipeModalCard");
 
     function updateProgress() {
-      if (state.step === 0 || state.step === 4) {
+      if (state.step === 0 || state.step === 3) {
         progressWrap.classList.remove("visible");
         return;
       }
       progressWrap.classList.add("visible");
-      const pct = Math.round((state.step / 3) * 100);
-      stepLabel.textContent = `Stage ${state.step} of 3`;
+      const pct = Math.round((state.step / 2) * 100);
+      stepLabel.textContent = `Stage ${state.step} of 2`;
       stepPercent.textContent = `${pct}%`;
       progressFill.style.width = `${pct}%`;
     }
@@ -707,35 +697,11 @@
       }
 
       if (state.step === 3) {
-        const cards = GAME_DATA.twists.map((tw, idx) => `
-          <button class="choice-btn" onclick="pickTwist(${idx})">
-            <div class="choice-icon">${tw.icon}</div>
-            <div class="choice-text">
-              <strong>${tw.title}</strong>
-              <span>${tw.desc}</span>
-            </div>
-          </button>
-        `).join("");
-
-        stageEl.innerHTML = `
-          <div class="screen">
-            <div class="badge">Level 3 • Bonus Power-Up</div>
-            <h1>Pick one extra perk</h1>
-            <p class="subtitle">Every quest needs a power-up.</p>
-            <div class="choices">${cards}</div>
-            <button class="back-btn" onclick="goStep(2)">← Back to sub-categories</button>
-          </div>
-        `;
-        return;
-      }
-
-      if (state.step === 4) {
         launchConfetti();
         const summaryText = encodeURIComponent(
           `🎟️ My Date Night Quest Pass!\n` +
           `• Main Category: ${state.category.icon} ${state.category.title}\n` +
-          `• Sub-Category: ${state.activity.icon} ${state.activity.title}\n` +
-          `• Bonus Perk: ${state.twist.icon} ${state.twist.title}`
+          `• Sub-Category: ${state.activity.icon} ${state.activity.title}`
         );
 
         stageEl.innerHTML = `
@@ -750,10 +716,6 @@
               <div class="ticket-row">
                 <div class="ticket-label">Sub-Category</div>
                 <div class="ticket-value">${state.activity.icon} ${state.activity.title}</div>
-              </div>
-              <div class="ticket-row">
-                <div class="ticket-label">Bonus Power-Up</div>
-                <div class="ticket-value">${state.twist.icon} ${state.twist.title}</div>
               </div>
               <div class="secret-box">${GAME_DATA.finalPass.secretNote}</div>
             </div>
@@ -820,17 +782,11 @@
       goStep(3);
     }
 
-    function pickTwist(idx) {
-      state.twist = GAME_DATA.twists[idx];
-      goStep(4);
-    }
-
     function copyPass() {
       const text =
         `🎟️ My Date Night Quest Pass!\n` +
         `• Main Category: ${state.category.icon} ${state.category.title}\n` +
-        `• Sub-Category: ${state.activity.icon} ${state.activity.title}\n` +
-        `• Bonus Perk: ${state.twist.icon} ${state.twist.title}`;
+        `• Sub-Category: ${state.activity.icon} ${state.activity.title}`;
 
       navigator.clipboard.writeText(text).then(() => {
         const btn = document.getElementById("copyBtn");
@@ -883,3 +839,4 @@
   </script>
 </body>
 </html>
+
