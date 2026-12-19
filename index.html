@@ -52,7 +52,7 @@
       z-index: 2;
     }
 
-    /* Top progress bar ("Stage 1 of 2", "Stage 2 of 2") */
+    /* Top progress bar */
     .progress-wrap {
       margin-bottom: 20px;
       opacity: 0;
@@ -144,8 +144,9 @@
       gap: 12px;
     }
 
-    /* Main category buttons (Stage 1) */
+    /* Clean clickable cards (used for Main Categories & Sub-Sub-Categories) */
     .choice-btn {
+      width: 100%;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--card-border);
       border-radius: 16px;
@@ -627,7 +628,7 @@
               icon: "🍿",
               title: "Movie + Popcorn",
               desc: "Pick a movie!",
-              movieChoices: [
+              subOptions: [
                 { icon: "🎬", title: "The Hunger Games", desc: "The Ballad of Songbirds & Snakes" },
                 { icon: "💘", title: "Love Actually", desc: "Cheeziest Christmas movie of all time." },
                 { icon: "🃏", title: "Wild Card", desc: "Choose any movie you would like to watch and tell me!" }
@@ -671,7 +672,7 @@
         }
       ],
 
-      // Final Date Pass text (shown right after picking a sub-category)
+      // Final Date Pass text
       finalPass: {
         badge: "Quest Complete",
         title: "Your Official Date Pass 🎟️",
@@ -680,14 +681,14 @@
     };
 
     /* =========================================================================
-       ⚙️ 2. GAME STATE (Tracks which screen she is on and what she picked)
-       Step 0 = Intro | Step 1 = Main Categories | Step 2 = Sub-Categories | Step 2.5 = Movie Picker | Step 3 = Final Date Pass
+       ⚙️ 2. GAME STATE
+       Step 0 = Intro | Step 1 = Main Categories | Step 2 = Sub-Categories | Step 3 = Sub-Sub-Categories | Step 4 = Final Date Pass
        ========================================================================= */
     const state = {
       step: 0,
       category: null,
       activity: null,
-      movie: null
+      subActivity: null
     };
 
     // Grab HTML elements we will update dynamically
@@ -700,28 +701,26 @@
     const recipeModalCard = document.getElementById("recipeModalCard");
 
     /* =========================================================================
-       📊 3. PROGRESS BAR LOGIC (Shows "Stage 1 of 2" and "Stage 2 of 2")
+       📊 3. PROGRESS BAR LOGIC
        ========================================================================= */
     function updateProgress() {
-      if (state.step === 0 || state.step === 3) {
+      if (state.step === 0 || state.step === 4) {
         progressWrap.classList.remove("visible");
         return;
       }
       progressWrap.classList.add("visible");
-      if (state.step === 2.5) {
-        stepLabel.textContent = "Bonus Stage • Movie Pick";
-        stepPercent.textContent = "90%";
-        progressFill.style.width = "90%";
-        return;
-      }
-      const pct = Math.round((state.step / 2) * 100);
-      stepLabel.textContent = `Stage ${state.step} of 2`;
+
+      const hasSubLevel = state.step === 3 || (state.activity && state.activity.subOptions);
+      const totalStages = hasSubLevel ? 3 : 2;
+      const pct = Math.round((state.step / totalStages) * 100);
+
+      stepLabel.textContent = `Stage ${state.step} of ${totalStages}`;
       stepPercent.textContent = `${pct}%`;
       progressFill.style.width = `${pct}%`;
     }
 
     /* =========================================================================
-       🖥️ 4. SCREEN RENDERER (Draws the active screen based on state.step)
+       🖥️ 4. SCREEN RENDERER
        ========================================================================= */
     function render() {
       updateProgress();
@@ -739,7 +738,7 @@
         return;
       }
 
-      // SCREEN 1: Main Categories (Clean cards with ONLY the icon and numbered title)
+      // SCREEN 1: Main Categories
       if (state.step === 1) {
         const cards = GAME_DATA.categories.map((cat, idx) => `
           <button class="choice-btn" onclick="pickCategory(${idx})">
@@ -761,10 +760,13 @@
         return;
       }
 
-      // SCREEN 2: Sub-Categories (Shows options for the selected category + Recipe button if available)
+      // SCREEN 2: Sub-Categories
       if (state.step === 2) {
         const cards = state.category.options.map((opt, idx) => {
           const hasRecipe = Boolean(opt.recipe);
+          const hasSubOptions = Boolean(opt.subOptions && opt.subOptions.length);
+          const actionText = hasSubOptions ? "See choices →" : "Choose this";
+
           return `
             <div class="option-card">
               <button class="option-main" onclick="pickActivity(${idx})">
@@ -776,7 +778,7 @@
               </button>
               <div class="option-actions">
                 ${hasRecipe ? `<button class="recipe-btn" onclick="openRecipe(${idx})">📖 Recipe</button>` : ""}
-                <button class="select-btn" onclick="pickActivity(${idx})">Choose this</button>
+                <button class="select-btn" onclick="pickActivity(${idx})">${actionText}</button>
               </div>
             </div>
           `;
@@ -786,7 +788,7 @@
           <div class="screen">
             <div class="badge">Stage 2 • ${state.category.title}</div>
             <h1>Choose an option</h1>
-            <p class="subtitle">Tap a sub-category to lock it in${state.category.options.some(o => o.recipe) ? ", or preview a recipe first" : ""}.</p>
+            <p class="subtitle">Tap a sub-category to continue${state.category.options.some(o => o.recipe) ? ", or preview a recipe first" : ""}.</p>
             <div class="choices">${cards}</div>
             <button class="back-btn" onclick="goStep(1)">← Back to main categories</button>
           </div>
@@ -794,35 +796,35 @@
         return;
       }
 
-      // SCREEN 2.5: Movie Picker (Shown when Movie + Popcorn is selected)
-      if (state.step === 2.5) {
-        const cards = state.activity.movieChoices.map((movie, idx) => `
-          <button class="choice-btn" onclick="pickMovie(${idx})">
-            <div class="choice-icon">${movie.icon}</div>
+      // SCREEN 3: Sub-Sub-Categories (e.g., Movie choices inside "Movie + Popcorn")
+      if (state.step === 3) {
+        const cards = state.activity.subOptions.map((sub, idx) => `
+          <button class="choice-btn" onclick="pickSubActivity(${idx})">
+            <div class="choice-icon">${sub.icon}</div>
             <div class="choice-text">
-              <strong>${movie.title}</strong>
-              <span>${movie.desc}</span>
+              <strong>${sub.title}</strong>
+              <span>${sub.desc}</span>
             </div>
           </button>
         `).join("");
 
         stageEl.innerHTML = `
           <div class="screen">
-            <div class="badge">Bonus Stage • Pick a Movie</div>
-            <h1>🍿 Which movie are we watching?</h1>
-            <p class="subtitle">Tap a movie to lock in your Date Pass.</p>
+            <div class="badge">Stage 3 • ${state.activity.title}</div>
+            <h1>${state.activity.icon} Pick your movie</h1>
+            <p class="subtitle">Tap an option to unlock your Date Pass.</p>
             <div class="choices">${cards}</div>
-            <button class="back-btn" onclick="goStep(2)">← Back to chill options</button>
+            <button class="back-btn" onclick="goStep(2)">← Back to ${state.category.title}</button>
           </div>
         `;
         return;
       }
 
-      // SCREEN 3: Final Date Pass (Triggered immediately after choosing a sub-category or movie)
-      if (state.step === 3) {
+      // SCREEN 4: Final Date Pass
+      if (state.step === 4) {
         launchConfetti();
-        const activityDisplay = state.movie
-          ? `${state.activity.icon} ${state.activity.title} (${state.movie.icon} ${state.movie.title})`
+        const activityDisplay = state.subActivity
+          ? `${state.activity.icon} ${state.activity.title} → ${state.subActivity.icon} ${state.subActivity.title}`
           : `${state.activity.icon} ${state.activity.title}`;
 
         const summaryText = encodeURIComponent(
@@ -859,7 +861,7 @@
     }
 
     /* =========================================================================
-       📖 5. RECIPE POPUP FUNCTIONS (Opens/closes the recipe card on Cooking/Baking)
+       📖 5. RECIPE POPUP FUNCTIONS
        ========================================================================= */
     function openRecipe(idx) {
       const opt = state.category.options[idx];
@@ -899,7 +901,6 @@
       recipeModal.classList.remove("open");
     }
 
-    // Closes the recipe modal if she taps the dark background outside the card
     function closeRecipeOnBackdrop(event) {
       if (event.target === recipeModal) closeRecipe();
     }
@@ -912,35 +913,32 @@
       render();
     }
 
-    // Saves chosen main category and moves to sub-categories (Step 2)
     function pickCategory(idx) {
       state.category = GAME_DATA.categories[idx];
-      state.movie = null;
+      state.activity = null;
+      state.subActivity = null;
       goStep(2);
     }
 
-    // Saves chosen sub-category; opens Movie Picker if available, otherwise jumps to final Date Pass (Step 3)
     function pickActivity(idx) {
       state.activity = state.category.options[idx];
-      state.movie = null;
+      state.subActivity = null;
 
-      if (state.activity.movieChoices && state.activity.movieChoices.length) {
-        goStep(2.5);
-      } else {
+      if (state.activity.subOptions && state.activity.subOptions.length) {
         goStep(3);
+      } else {
+        goStep(4);
       }
     }
 
-    // Saves chosen movie and jumps to the final Date Pass (Step 3)
-    function pickMovie(idx) {
-      state.movie = state.activity.movieChoices[idx];
-      goStep(3);
+    function pickSubActivity(idx) {
+      state.subActivity = state.activity.subOptions[idx];
+      goStep(4);
     }
 
-    // Copies the final summary text to clipboard
     function copyPass() {
-      const activityDisplay = state.movie
-        ? `${state.activity.icon} ${state.activity.title} (${state.movie.icon} ${state.movie.title})`
+      const activityDisplay = state.subActivity
+        ? `${state.activity.icon} ${state.activity.title} → ${state.subActivity.icon} ${state.subActivity.title}`
         : `${state.activity.icon} ${state.activity.title}`;
 
       const text =
@@ -958,7 +956,7 @@
     }
 
     /* =========================================================================
-       🎉 7. CONFETTI ANIMATION (Plays on the final Date Pass screen)
+       🎉 7. CONFETTI ANIMATION
        ========================================================================= */
     function launchConfetti() {
       const canvas = document.getElementById("confetti");
@@ -1003,5 +1001,3 @@
   </script>
 </body>
 </html>
-
-
